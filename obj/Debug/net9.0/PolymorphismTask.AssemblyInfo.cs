@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PolymorphismTask")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+272627a9e722bb7b028afd03c998bfc128b2bf72")]
 [assembly: System.Reflection.AssemblyProductAttribute("PolymorphismTask")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PolymorphismTask")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

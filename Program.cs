@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-namespace TransportApp{
+
+namespace TransportApp
+{
     // 1. الكلاس الأب: مركبة عامة (الفكرة اللي اقترحتها أنت)
     public class Vehicle
     {
@@ -13,6 +15,13 @@ namespace TransportApp{
         public virtual decimal CalculateCost(decimal hours)
         {
             return hours * ConsumingByHour;
+        }
+
+        // الشكل الثاني (Overloaded): بنفس الاسم بس بياخد parameter زيادة (الخصم)
+        public decimal CalculateCost(decimal hours, decimal discount)
+        {
+            decimal baseCost = hours * ConsumingByHour;
+            return baseCost - discount; // خصمنا المبلغ
         }
     }
     
@@ -45,14 +54,33 @@ namespace TransportApp{
     {
         static void Main(string[] args)
         {
+            // ========================================================
+            // الجزء الأول: تجربة الـ Method Overloading (زيادة التحميل)
+            // ========================================================
+            Console.WriteLine("--- تجربة الـ Method Overloading جوه كلاس الأب --- \n");
+
+            Vehicle myCar = new Vehicle { Name = "تريلا خاصة", ConsumingByHour = 100 };
+
+            // هنا هينادي الشكل الأول (لأنك بعت رقم واحد بس)
+            decimal cost1 = myCar.CalculateCost(5); 
+            Console.WriteLine($"الحسبة الأولى (ساعات بس): {cost1} جنيه");
+
+            // هنا هينادي الشكل الثاني (لأنك بعت رقمين: الساعات والخصم)
+            decimal cost2 = myCar.CalculateCost(5, 50);
+            Console.WriteLine($"الحسبة الثانية (ساعات مع خصم 50 جنيه): {cost2} جنيه \n");
+
+
+            // ========================================================
+            // الجزء الثاني: تجربة الـ Runtime Polymorphism (الـ Overriding)
+            // ========================================================
+            Console.WriteLine("--- حساب تكاليف الأسطول بالـ Polymorphism لـ 5 ساعات --- \n");
+
             // لستة عامة شايلة كل أنواع المركبات تحت اسم الأب المشترك (Vehicle)
             List<Vehicle> myFleet = new List<Vehicle>();
 
             // ضفنا سفينة وضفنا تريلا
             myFleet.Add(new SeaTransport { Name = "سفينة الإسكندرية (Sea)", ConsumingByHour = 200 });
             myFleet.Add(new LandTransport { Name = "تريلا القاهرة (Land)", ConsumingByHour = 50 });
-
-            Console.WriteLine("--- حساب تكاليف الأسطول لـ 5 ساعات تشغيل --- \n");
 
             // هنا السحر (الـ Polymorphism)
             // سطر واحد بيلف على الكل وكل مركبة بتحسب بطريقتها
