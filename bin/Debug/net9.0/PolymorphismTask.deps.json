@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "PolymorphismTask/1.0.0": {
+        "runtime": {
+          "PolymorphismTask.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "PolymorphismTask/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
